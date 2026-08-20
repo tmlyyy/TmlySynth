@@ -68,7 +68,6 @@ def create_synth_track(pattern: list, channel: int, program: int = 80, sweep_typ
                 track.append(Message('note_off', note=active_note, velocity=0, time=ticks_since_last_event, channel=channel))
                 ticks_since_last_event = 0
             
-            # Human feel dynamics: notes on the beat are slightly louder
             velocity_note = 95 if (i % 4 == 0) else 70
             track.append(Message('note_on', note=note, velocity=velocity_note, time=ticks_since_last_event, channel=channel))
             active_note = note
